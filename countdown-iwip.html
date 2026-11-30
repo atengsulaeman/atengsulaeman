@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Road to Australia 2029</title>
+<style>
+*{box-sizing:border-box}
+body{background:#080e19;color:#fff;font-family:monospace;margin:0;padding:18px;text-align:center}
+main{max-width:900px;margin:auto;padding:20px;background:#101c2e;border:1px solid #30445f;border-radius:18px}
+h1{color:#67e8f9;font-size:28px}
+small{color:#9eb3cd}
+.gold{color:#ffbd69}
+.resign{background:#29251f;border:1px solid #ffbd69;border-radius:12px;padding:20px;margin:25px 0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tile{background:#142438;border:1px solid #30445f;padding:16px 5px;border-radius:10px}
+.num{display:block;font-size:25px;font-weight:bold;color:#67e8f9}
+.seconds{margin-top:12px;padding:20px;background:#142438;border-radius:12px}
+#seconds{font-size:32px}
+#resign{font-size:27px;color:#ffbd69;font-weight:bold}
+progress{width:100%;accent-color:#67e8f9}
+.live{color:#39e5b1;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.3}}
+</style>
+</head>
+<body>
+<main>
+<p class="live">● LIVE PERSONAL MISSION</p>
+<h1>ROAD TO AUSTRALIA 🇦🇺</h1>
+<p class="gold">FROM MINING TO GLOBAL INNOVATION</p>
+<progress id="progress" max="100"></progress>
+<p id="percent"></p>
+<section class="resign">
+<small>NEXT MILESTONE</small>
+<h2 class="gold">IWIP — RESIGN COUNTDOWN</h2>
+<p>30 SEPTEMBER 2027</p>
+<div id="resign"></div>
+<p>Complete the chapter. Pursue the dream.</p>
+<small>Personal target — subject to change</small>
+</section>
+<h2>AUSTRALIA 2029</h2>
+<small>TARGET: 30 NOVEMBER 2029</small>
+<br><br>
+<div class="grid" id="grid"></div>
+<div class="seconds">
+<span class="num" id="seconds"></span>
+<small>SECONDS REMAINING</small>
+</div>
+<br>
+<p class="gold">NOT CHASING POSITIONS.<br>CHASING DREAMS.</p>
+<small>BUILD • GRADUATE • COMPETE • GO GLOBAL</small>
+</main>
+<script>
+const start=Date.parse('2026-11-30T00:00:00+09:00');
+const target=Date.parse('2029-11-30T00:00:00+09:00');
+const resign=Date.parse('2027-09-30T00:00:00+09:00');
+const el=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('en-US');
+const labels=['YEARS','MONTHS','WEEKS','DAYS','HOURS','MINUTES'];
+el('grid').innerHTML=labels.map((v,i)=>`<div class="tile"><span class="num" id="n${i}"></span><small>${v}</small></div>`).join('');
+function monthsLeft(now){
+if(now>=target)return 0;
+const offset=9*3600000;
+const a=new Date(now+offset),b=new Date(target+offset);
+let m=(b.getUTCFullYear()-a.getUTCFullYear())*12+b.getUTCMonth()-a.getUTCMonth();
+const day=a.getUTCDate();
+a.setUTCDate(1);
+a.setUTCMonth(a.getUTCMonth()+m);
+const last=new Date(Date.UTC(a.getUTCFullYear(),a.getUTCMonth()+1,0)).getUTCDate();
+a.setUTCDate(Math.min(day,last));
+return Math.max(0,m-(a.getTime()-offset>target?1:0));
+}
+function update(){
+const now=Date.now();
+const s=Math.max(0,Math.floor((target-now)/1000));
+const r=Math.max(0,Math.floor((resign-now)/1000));
+const m=monthsLeft(now);
+const values=[Math.floor(m/12),m,Math.floor(s/604800),Math.floor(s/86400),Math.floor(s/3600),Math.floor(s/60)];
+values.forEach((v,i)=>el('n'+i).textContent=fmt(v));
+el('seconds').textContent=fmt(s);
+el('resign').textContent=Math.floor(r/86400)+'d : '+Math.floor(r/3600)%24+'h : '+Math.floor(r/60)%60+'m : '+r%60+'s';
+const p=Math.min(100,Math.max(0,(now-start)/(target-start)*100));
+el('progress').value=p;
+el('percent').textContent=p.toFixed(6)+'% TIME ELAPSED';
+}
+update();
+setInterval(update,1000);
+</script>
+</body>
+</html>

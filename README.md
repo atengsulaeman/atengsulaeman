@@ -88,3 +88,16 @@ Before this: cleaning service, construction worker, PLN genset operator from Ace
 <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:00F5FF,50:8B5CF6,100:FF007F&height=120&section=footer"/>
 
 </div>
+
+---
+
+## ⏳ ROAD TO AUSTRALIA 2029
+
+### FROM MINING TO GLOBAL INNOVATION
+
+[![IWIP](https://img.shields.io/badge/IWIP-RESIGN_COUNTDOWN-gold?style=for-the-badge)](https://atengsulaeman.github.io/atengsulaeman/countdown-iwip.html)
+
+[![AUSTRALIA](https://img.shields.io/badge/AUSTRALIA-LIVE_COUNTDOWN-00BFFF?style=for-the-badge)](https://atengsulaeman.github.io/atengsulaeman/countdown-iwip.html)
+
+> Not chasing positions. Chasing dreams.
+
